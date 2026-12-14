@@ -1,4 +1,5 @@
 import type { Plugin } from 'vite'
+import process from 'node:process'
 
 export function fixNitroInlineDynamicImports(): Plugin {
   return {
@@ -10,7 +11,9 @@ export function fixNitroInlineDynamicImports(): Plugin {
         return
 
       const output = nitroEnv.build.rollupOptions.output
-      if (!Array.isArray(output) && output.inlineDynamicImports) {
+      // Let Rollup order CommonJS initializers across package boundaries on Vercel.
+      const vercel = process.env.VERCEL === '1' || process.env.NITRO_PRESET === 'vercel'
+      if (!Array.isArray(output) && (output.inlineDynamicImports || vercel)) {
         delete output.manualChunks
       }
     },

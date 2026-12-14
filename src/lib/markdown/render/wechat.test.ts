@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { render } from './html'
 
@@ -201,5 +202,41 @@ describe('katex rendering', () => {
 
     expect(html).toContain('class="katex"')
     expect(html).toContain('katex-html')
+  })
+})
+
+describe('thu-classic project articles', () => {
+  // Vitest stubs CSS imports. Exercise Juice with the actual theme rules.
+  const customCss = readFileSync(new URL('../../../themes/markdown-style/thu-classic.css', import.meta.url), 'utf8')
+
+  it('keeps a repository address in the body and numbers the next citation first', async () => {
+    const html = await render({
+      platform: 'wechat',
+      markdownStyle: 'thu-classic',
+      customCss,
+      markdown: '仓库地址  \nhttps://github.com/example/project\n\n[论文](https://example.com/paper)',
+    })
+    expect(html).toContain('repository-address')
+    expect(html).toMatch(/仓库地址<\/span><br[^>]*><span>https:\/\/github.com\/example\/project/)
+    expect(html.match(/github.com/g)).toHaveLength(1)
+    expect(html).not.toContain('[2]')
+    expect(html).toContain('[1]')
+  })
+
+  it('prefers the written caption, preserves the alt and keeps comparison images together', async () => {
+    const html = await render({
+      platform: 'wechat',
+      markdownStyle: 'thu-classic',
+      customCss,
+      markdown: '![替代文本](test.gif)\n\n*图名*\n\n<p style="text-align:center"><img src="a.jpg"> <img src="b.jpg"></p>\n\n*对照*\n\n![项目简介](readme.png)',
+    })
+    expect(html.match(/<figcaption/g)).toHaveLength(3)
+    expect(html.match(/替代文本/g)).toHaveLength(1)
+    expect(html).toContain('figure-row')
+    expect(html).toContain('图名')
+    expect(html).toContain('对照')
+    const style = html.match(/<figcaption[^>]*>/)?.[0]
+    for (const value of ['14px', '#888888', '6px', 'center', 'normal', '400'])
+      expect(style).toContain(value)
   })
 })

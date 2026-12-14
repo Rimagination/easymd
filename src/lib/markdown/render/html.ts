@@ -94,7 +94,7 @@ function createProcessor({ enableFootnoteLinks, openLinksInNewWindow, showFrontm
     .use(rehypeInfographic, { theme: infographicTheme, palette: infographicPalette })
     .use(rehypeKatex)
     .use(rehypeHighlight)
-    .use(rehypeFigureWrapper)
+    .use(rehypeFigureWrapper, { classic: markdownStyle === 'thu-classic' })
 
   if (enableFootnoteLinks && platform !== 'wechat') {
     processor.use(rehypeFootnoteLinks, { referenceTitle, plainTextLinks: markdownStyle === 'thu-classic' })

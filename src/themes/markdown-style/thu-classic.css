@@ -283,6 +283,35 @@
   border-bottom-color: rgba(92, 48, 125, 0.16);
 }
 
+#easymd .figure-row {
+  display: block;
+  text-align: center;
+  font-size: 0;
+}
+
+#easymd .figure-row img {
+  display: inline-block;
+  max-width: 49%;
+}
+
+#easymd .figure-row img + img {
+  margin-left: 2% !important;
+}
+
 #easymd figcaption {
-  color: #6d5b7a;
+  margin-top: 6px;
+  padding: 0;
+  color: #888888;
+  font-size: 14px;
+  line-height: 1.6;
+  font-style: normal;
+  font-weight: 400;
+  text-align: center;
+}
+
+#easymd p.repository-address {
+  font-size: 16px;
+  color: #000;
+  text-align: left;
+  word-break: break-all;
 }

@@ -1,14 +1,12 @@
 # easymd
 
-[https://easymd.vercel.app](https://easymd.vercel.app)
+**微信公众号与知乎 Markdown 排版工具。** 粘贴一篇 Markdown 草稿，预览标题、引用和代码块的样式，再复制到目标平台。支持自定义 CSS、导出 HTML 和 PDF，也可以由 Agent 通过 MCP 调用。
+
+**Format Markdown for WeChat Official Accounts and Zhihu.** Preview the article, adjust the CSS and copy the formatted content into the publishing editor. For automation, connect an MCP client or use the agent skill.
+
+[在线编辑 / Open editor](https://easymd.vercel.app/) · [Agent 与 MCP / Integration guide](./docs/agents.md)
 
 本项目基于 [miantiao-me/bm.md](https://github.com/miantiao-me/bm.md) 二次开发，感谢原项目的开源基础。
-
-聚焦微信公众号与知乎排版的 Markdown 工具。
-
-源代码：[Rimagination/easymd](https://github.com/Rimagination/easymd)
-
----
 
 ## 特性
 

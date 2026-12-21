@@ -2,6 +2,8 @@
   <img src="public/logo.png" alt="easymd" width="112">
 </p>
 
+<div align="center">
+
 # easymd
 
 **简体中文** · [English](./README.en.md)
@@ -9,6 +11,8 @@
 **微信公众号与知乎 Markdown 排版工具。** 粘贴一篇 Markdown 草稿，预览标题、引用和代码块的样式，再复制到目标平台。支持自定义 CSS、导出 HTML 和 PDF，也可以由 Agent 通过 MCP 调用。
 
 [在线编辑](https://easymd.vercel.app/) · [快速开始](#快速开始) · [Agent 与 MCP](#agent-集成) · [开发文档](#文档)
+
+</div>
 
 ## 快速开始
 

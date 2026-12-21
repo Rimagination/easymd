@@ -2,6 +2,8 @@
   <img src="public/logo.png" alt="easymd" width="112">
 </p>
 
+<div align="center">
+
 # easymd
 
 [简体中文](./README.md) · **English**
@@ -9,6 +11,8 @@
 **Format Markdown for WeChat Official Accounts and Zhihu.** Preview a draft, adjust the CSS and copy the formatted article into the publishing editor. Export HTML, images or PDF, or use a skill or MCP client to automate formatting.
 
 [Open editor](https://easymd.vercel.app/) · [Quick start](#quick-start) · [Agent integration](#agent-integration) · [Documentation](#documentation)
+
+</div>
 
 ## Quick start
 

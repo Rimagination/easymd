@@ -1,12 +1,34 @@
 # easymd
 
+**简体中文** · [English](./README.en.md)
+
 **微信公众号与知乎 Markdown 排版工具。** 粘贴一篇 Markdown 草稿，预览标题、引用和代码块的样式，再复制到目标平台。支持自定义 CSS、导出 HTML 和 PDF，也可以由 Agent 通过 MCP 调用。
 
-**Format Markdown for WeChat Official Accounts and Zhihu.** Preview the article, adjust the CSS and copy the formatted content into the publishing editor. For automation, connect an MCP client or use the agent skill.
+[在线编辑](https://easymd.vercel.app/) · [快速开始](#快速开始) · [Agent 与 MCP](#agent-集成) · [开发文档](#文档)
 
-[在线编辑 / Open editor](https://easymd.vercel.app/) · [Agent 与 MCP / Integration guide](./docs/agents.md)
+## 快速开始
 
-本项目基于 [miantiao-me/bm.md](https://github.com/miantiao-me/bm.md) 二次开发，感谢原项目的开源基础。
+打开[在线编辑器](https://easymd.vercel.app/)，粘贴下面这段 Markdown。
+
+```markdown
+## 本周读书会
+
+> 周五下午讨论第一章。
+
+请提前阅读 `chapter-1.md`，带一个问题来。
+```
+
+在预览区核对二级标题、引用和行内代码。选择公众号复制按钮，把内容粘贴进草稿箱。发布前再核对一次平台中的样式。
+
+## 排版案例
+
+- **沿用栏目样式**。导入自己的 `.css`，保存后用同一套样式预览下一篇稿件。
+- **交给同事审阅**。导出 PDF 或图片，检查长段落、引用和代码块是否完整。
+- **让 Agent 排版**。接入下方任一支持的客户端后，可以这样说。
+
+```text
+把这份 Markdown 排成适合微信公众号的 HTML，保留原文、标题层级和代码块，先给我预览。
+```
 
 ## 特性
 
@@ -18,7 +40,16 @@
 - 支持 MCP 协议，方便 AI Agent 调用排版能力
 - 一套管线，多种 Agent 形态：skill、本地 MCP、远程 MCP、DSH bundle
 
-## 快速开始
+## 当前取舍
+
+- 已移除额外内容平台适配，聚焦微信公众号与知乎
+- 已移除旧接口文档页，保留 MCP 配置入口
+- 已移除 PWA、安装到桌面和文件关联能力
+- 已移除命令面板，保留普通按钮栏操作
+
+## 本地开发
+
+在仓库目录中用 pnpm 启动开发服务器。
 
 ```bash
 pnpm install
@@ -47,13 +78,6 @@ pnpm agent:publish # 发布两个包
 
 细节见 [docs/agents.md](./docs/agents.md) 与 [docs/dsh.md](./docs/dsh.md)。
 
-## 当前取舍
-
-- 已移除额外内容平台适配，聚焦微信公众号与知乎
-- 已移除旧接口文档页，保留 MCP 配置入口
-- 已移除 PWA、安装到桌面和文件关联能力
-- 已移除命令面板，保留普通按钮栏操作
-
 ## 技术栈
 
 - TanStack Start
@@ -72,6 +96,8 @@ pnpm agent:publish # 发布两个包
 - [Agent 集成](./docs/agents.md)
 - [DeepSeek Harness](./docs/dsh.md)
 - AI 使用入口：运行项目后查看 `/docs/skill` 与 `/docs/mcp`
+
+本项目基于 [miantiao-me/bm.md](https://github.com/miantiao-me/bm.md) 二次开发，感谢原项目的开源基础。
 
 ## 许可证
 

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/logo.png" alt="easymd" width="112">
+</p>
+
 # easymd
 
 [简体中文](./README.md) · **English**
